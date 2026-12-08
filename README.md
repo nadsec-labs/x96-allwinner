@@ -1,8 +1,8 @@
-# X96T Allwinner — Linux embarqué et audit de sécurité
+# Allwinner H6 / Tanix TX6 — Linux embarqué et audit de sécurité
 
 ## Objectif
 
-Étudier la réutilisation d'une box Android X96T Allwinner comme plateforme Linux embarquée à faible coût et alternative expérimentale à un ordinateur monocarte.
+Étudier la réutilisation d'une box Android Allwinner H6 (référence DT Tanix TX6) comme plateforme Linux embarquée à faible coût et alternative expérimentale à un ordinateur monocarte.
 
 ## Périmètre
 
@@ -36,4 +36,8 @@ mkdir -p evidence
 sh scripts/sample-thermal.sh 300 > evidence/thermal-idle.csv
 ```
 
-Les sorties brutes restent locales. Les outils sont à tester sur la cible; aucune exécution matérielle n'a été effectuée à distance. Le SoC, la RAM, le PMIC et le DTB exacts restent à identifier. Ne pas flasher ni modifier les tensions.
+Les sorties brutes restent locales. Les outils sont à tester sur la cible; aucune exécution matérielle n'a été effectuée à distance. La cible H6/Tanix TX6 est déclarée; le silicium, les puces RAM, la régulation et le DTB démarré restent à corroborer. Ne pas flasher ni modifier les tensions.
+
+## Cible active et veille amont
+
+[Allwinner H6 / Tanix TX6 : références, images candidates et compatibilité](docs/target-h6-tanix-tx6.md). Le nom historique du dépôt est conservé.
