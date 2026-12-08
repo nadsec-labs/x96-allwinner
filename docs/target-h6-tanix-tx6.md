@@ -72,4 +72,4 @@ Référence de portage fixée. Aucun build, test physique, mesure de tension, va
 
 ### Décision
 
-Tester d'abord l'image serveur communautaire sur SD après vérification d'intégrité et de provenance; utiliser LibreELEC pour comparaison multimédia; préparer en parallèle une baseline LTS 6.18 et U-Boot amont avec versions/SHA figés. Aucun téléchargement, build, test ou flash effectué dans cette session. Les pages indexées ne valent pas vérification des binaires.
+Armbian est déjà flashé selon le propriétaire. Ne pas reflasher. Priorité à l'inventaire de l'installation réelle, à sa sauvegarde et à la qualification thermique, RAM, stockage, GPU/VPU et réseau. Les images recensées restent uniquement des références comparatives. Ne présumer ni la version du noyau installé ni le support de démarrage. Aucun téléchargement, build, test ou flash effectué dans cette session. Les pages indexées ne valent pas vérification des binaires.
