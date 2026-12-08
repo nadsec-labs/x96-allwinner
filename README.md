@@ -20,3 +20,20 @@ Dépôt initialisé. Les sources, captures, mesures et résultats du laboratoire
 ## Confidentialité
 
 Ne pas publier de secrets, identifiants, clés privées, captures brutes contenant des données personnelles ni images propriétaires de firmware sans autorisation. Les analyses doivent porter sur des équipements autorisés dans un environnement isolé.
+
+## Qualification technique
+
+- [Inventaire et protocole matériel](docs/hardware-qualification.md)
+- [Portage sunxi, U-Boot, kernel et Device Tree](docs/sunxi-boot-kernel-dt.md)
+- [Collecteur Linux en lecture seule](scripts/collect-linux.sh)
+- [Échantillonnage passif température/DVFS](scripts/sample-thermal.sh)
+
+Sur la box Linux autorisée, depuis une copie locale du dépôt :
+
+```sh
+sh scripts/collect-linux.sh
+mkdir -p evidence
+sh scripts/sample-thermal.sh 300 > evidence/thermal-idle.csv
+```
+
+Les sorties brutes restent locales. Les outils sont à tester sur la cible; aucune exécution matérielle n'a été effectuée à distance. Le SoC, la RAM, le PMIC et le DTB exacts restent à identifier. Ne pas flasher ni modifier les tensions.
