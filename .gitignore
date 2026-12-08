@@ -1,0 +1,17 @@
+# Evidence: keep local until explicitly sanitized and approved
+/evidence/
+/captures/
+/dumps/
+/firmware/
+/results/
+/build/
+*.img
+*.bin
+*.dtb
+*.pcap
+*.pcapng
+*.log
+*.key
+*.pem
+.env
+.env.*
