@@ -54,4 +54,4 @@ Créer un DTS carte spécifique à partir du DTSI SoC correspondant seulement ap
 | G4 Périphériques | Réseau, USB, GPU, VPU et audio testés individuellement |
 | G5 Endurance | Reboots répétés, charge stable, erreurs et throttling caractérisés |
 
-État initial : G0 ouvert; aucune image ni configuration X96T validée. Pas de flash ni de publication de firmware brut.
+État courant : Armbian déjà flashé selon le propriétaire. Les preuves de démarrage, versions SPL/U-Boot/kernel, DTB actif et résultats des tests restent à collecter. G0 à G5 restent non validés sur preuves; pas de nouveau flash. Les hypothèses H616 ci-dessus sont historiques et hors du plan actif H6/Tanix TX6.
