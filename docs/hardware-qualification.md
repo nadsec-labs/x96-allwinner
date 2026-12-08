@@ -1,6 +1,6 @@
-# Qualification matérielle X96T Allwinner
+# Qualification matérielle H6 / référence Tanix TX6
 
-État initial : à identifier. Aucun relevé physique ou log de la X96T n'est disponible dans ce dépôt. Les travaux H6/T95 MAX et les références X96Q/X96 Mate ne constituent pas une identification de cette carte.
+État courant : Armbian déjà flashé (information propriétaire). Référence de travail H6/Tanix TX6. Les relevés physiques et logs ne sont pas encore disponibles dans le dépôt. Commencer par le système installé, sans nouveau flash ni retour à Android.
 
 ## Registre de qualification
 
