@@ -15,7 +15,7 @@
 
 ## État
 
-Dépôt initialisé. Les sources, captures, mesures et résultats du laboratoire local ne sont pas encore synchronisés. Aucun résultat de test ni compatibilité matérielle n'est affirmé à ce stade.
+Armbian a déjà été flashé sur la box, selon le propriétaire. Le projet est en phase de qualification de l'installation existante, sans reflash. La version installée, le support de démarrage et les résultats du laboratoire ne sont pas encore synchronisés. Aucun résultat de test ni compatibilité matérielle n'est affirmé à ce stade.
 
 ## Confidentialité
 
@@ -41,3 +41,7 @@ Les sorties brutes restent locales. Les outils sont à tester sur la cible; aucu
 ## Cible active et veille amont
 
 [Allwinner H6 / Tanix TX6 : références, images candidates et compatibilité](docs/target-h6-tanix-tx6.md). Le nom historique du dépôt est conservé.
+
+## Étape active
+
+Collecter la configuration réellement installée (`/etc/armbian-release`, `uname -a`, DT actif, `/boot/armbianEnv.txt` si présent, stockage racine, pilotes et thermique). Préserver le système actuel. Aucun changement de bootloader, kernel, DTB ou firmware sans baseline et retour arrière.
