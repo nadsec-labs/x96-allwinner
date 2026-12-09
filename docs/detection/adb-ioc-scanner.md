@@ -1,10 +1,10 @@
 # Android TV Box — Backdoor & C2 Detection
 
-[Security home](../../README.md) · [Documentation](../README.md) · [IOC provenance](../threat-intelligence/sources.md)
+[IOC sources](../threat-intelligence/sources.md)
 
 ## Purpose
 
-This tool performs initial threat hunting on authorized Android TV boxes using an existing ADB connection. It is designed to find a curated subset of public indicators related to commodity Android firmware implants, ad fraud and residential proxy infrastructure. It is not an antivirus, forensic acquisition suite, exploit or remediation tool.
+This script checks an Android TV box for published malware indicators over ADB. It is designed to find a curated subset of public indicators related to commodity Android firmware implants, ad fraud and residential proxy infrastructure. It is not an antivirus, forensic acquisition suite, exploit or remediation tool.
 
 The original Android firmware and the current Armbian environment are separate research targets. Use an Android test device or compatible Android environment; do not overwrite a working Linux installation.
 
@@ -148,7 +148,7 @@ The tests exercise domain boundaries, subdomains, case insensitivity and IPv4 ma
 - [HUMAN Security — BADBOX 2.0](https://www.humansecurity.com/learn/blog/satori-threat-intelligence-disruption-badbox-2-0/)
 - [HUMAN Security — BADBOX 3.0](https://www.humansecurity.com/learn/blog/satori-threat-intelligence-disruption-badbox-3-0-hides-the-largest-ad-fraud-operation-ever-disclosed-inside-infected-tv-boxes/)
 
-Reassess indicators against source reports before operational use. The tool does not automatically update its IOC corpus.
+Check the original reports before using old indicators. There are no automatic IOC updates.
 
 ## Evidence handling and limitations
 

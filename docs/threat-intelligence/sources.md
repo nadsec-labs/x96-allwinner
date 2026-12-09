@@ -1,8 +1,6 @@
 # Threat intelligence & IOC provenance
 
-[Security home](../../README.md) · [Documentation](../README.md)
-
-The scanner uses a curated public IOC snapshot. Its Python constants (`SOURCES`, `PATHS`, `DOMAINS`, `IPS`, `PACKAGES`, `SHA256`, `SHA1`) remain the single executable source of truth in [adb-ioc-scan.py](../../scripts/adb-ioc-scan.py). A separate machine-readable corpus is planned, not yet implemented.
+The IOC lists live in [adb-ioc-scan.py](../../scripts/adb-ioc-scan.py), in `SOURCES`, `PATHS`, `DOMAINS`, `IPS`, `PACKAGES`, `SHA256` and `SHA1`. I haven't split them into a separate data file yet.
 
 | Campaign | Research focus |
 |---|---|
@@ -12,7 +10,7 @@ The scanner uses a curated public IOC snapshot. Its Python constants (`SOURCES`,
 | BB2DOOR / BADBOX 2.0 | Native libraries, JAR payloads and network references |
 | BADBOX 3.0 | Selected packages and infrastructure |
 
-An IOC hit is an investigative lead. Historical addresses can change ownership and package names alone are not proof of infection. Exact sample hashes have a different evidentiary value from textual references. No lookup or contact with malicious infrastructure is performed.
+Old IP addresses may change hands, and a package name can be reused. A matching sample hash is stronger evidence than a string in a log. The scanner does not look up or contact these addresses.
 
 ## Public threat intelligence and attribution
 
@@ -23,6 +21,6 @@ An IOC hit is an investigative lead. Historical addresses can change ownership a
 - [HUMAN Security — BADBOX 2.0](https://www.humansecurity.com/learn/blog/satori-threat-intelligence-disruption-badbox-2-0/)
 - [HUMAN Security — BADBOX 3.0](https://www.humansecurity.com/learn/blog/satori-threat-intelligence-disruption-badbox-3-0-hides-the-largest-ad-fraud-operation-ever-disclosed-inside-infected-tv-boxes/)
 
-Reassess indicators against source reports before operational use. The tool does not automatically update its IOC corpus.
+Check the original reports before using old indicators. There are no automatic IOC updates.
 
 See [detection scope and confidence](../detection/adb-ioc-scanner.md#report-interpretation).

@@ -1,10 +1,8 @@
 # Isolated network security laboratory
 
-[Security home](../../README.md) · [Documentation](../README.md)
-
 ## Security laboratory
 
-The proposed isolated laboratory allows the original Android environment to be investigated without exposing production systems. It is an architecture, not a claim that the lab has already been deployed.
+Proposed setup for a spare Android box. Keep it on a separate VLAN, with no route to trusted devices. The setup has not been tested yet.
 
 ```mermaid
 flowchart TD
@@ -51,7 +49,7 @@ flowchart TD
 - Potential command-and-control indicators.
 - Supply-chain risk.
 
-The investigation distinguishes legitimate vendor functionality, insecure implementation, potentially unwanted behavior, suspicious artifacts and confirmed malicious behavior.
+A vendor service or unexpected connection is not enough to call the firmware malicious. Check what it does and correlate the traffic with the code.
 
 ## Research toolchain
 

@@ -1,8 +1,8 @@
-# Changelog
+# Changes
 
-## 2026-12-09 — Security research navigation
+## 2026-12-09
 
-- Organized research into firmware, threat intelligence, detection and lab documentation.
-- Added categorized entry points, baseline and attribution guidance.
-- Retained legacy documentation entry points and preserved scanner and test source unchanged.
-- Real-device validation and new detection rules remain planned.
+- Added the ADB IOC scanner, matching tests and documentation.
+- Moved firmware and network analysis notes into this branch.
+- Expanded Git exclusions for local files and raw evidence.
+- Simplified the documentation.

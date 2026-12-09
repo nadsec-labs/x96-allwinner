@@ -1,3 +1,3 @@
-# Documentation moved
+# Firmware research
 
-The research methodology is now organized into [Firmware reverse engineering](firmware/reverse-engineering.md), [Network laboratory](lab/network-laboratory.md) and [Threat intelligence](threat-intelligence/sources.md). See the [security roadmap](../ROADMAP.md).
+See [firmware analysis](firmware/reverse-engineering.md), [IOC sources](threat-intelligence/sources.md) and the [network lab](lab/network-laboratory.md).
