@@ -20,6 +20,11 @@ The hardware and Linux bring-up research is maintained separately in [main](http
 | Detection engineering | Future YARA, Sigma, Suricata and Zeek rules |
 | Supply-chain security | Firmware provenance, trusted baselines and reproducibility |
 
+## Research methodology
+
+- [Firmware reverse engineering and isolated security laboratory](docs/firmware-security-research.md)
+- [ADB IOC scanner technical guide](docs/android-ioc-scanner.md)
+
 ## ADB IOC scanner
 
 The existing Python scanner correlates selected public file, hash, package, process and network indicators without contacting malicious infrastructure or modifying the target.
@@ -47,7 +52,8 @@ The original Android environment is required for ADB scanning. Preserve the exis
 ├── SECURITY.md
 ├── .gitignore
 ├── docs/
-│   └── android-ioc-scanner.md
+│   ├── android-ioc-scanner.md
+│   └── firmware-security-research.md
 ├── scripts/
 │   └── adb-ioc-scan.py
 └── tests/
