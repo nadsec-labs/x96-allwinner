@@ -1,63 +1,73 @@
 # X96 Allwinner
 
-**Hardware hacking · Embedded Linux · Firmware security**
+**Hardware hacking · Embedded Linux · Defensive firmware research**
 
-![SoC](https://img.shields.io/badge/SoC-Allwinner_H6-red) ![Arch](https://img.shields.io/badge/ARM64-Cortex--A53-blue) ![Linux](https://img.shields.io/badge/Linux-Armbian-green) ![Status](https://img.shields.io/badge/Status-Active_Research-orange)
+![SoC](https://img.shields.io/badge/SoC-Allwinner_H6-red) ![Arch](https://img.shields.io/badge/Architecture-ARM64-blue) ![Linux](https://img.shields.io/badge/Linux-Armbian-green) ![Status](https://img.shields.io/badge/Status-Research-orange)
 
-> Understand the silicon. Reclaim the hardware.
+I explore what inexpensive Android TV boxes can do beyond their original firmware: understand the silicon, bring up Linux, qualify the hardware and investigate embedded software supply-chain risks.
 
-A low-cost Android TV box can become a useful ARM64 Linux node. This project investigates the Allwinner H6 ecosystem, from BootROM and DRAM initialization to GPIO expansion, hardware acceleration and firmware integrity.
+**Quick navigation:** [At a glance](#at-a-glance) · [Research projects](#research-projects) · [Lab](#research-lab) · [Quick start](#quick-start) · [Documentation](docs/README.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md)
 
-Armbian is already installed. The current work is hardware qualification, not another blind flash.
+## At a glance
 
-## Explore the project
-
-| Research area | Documentation |
+| | |
 |---|---|
-| PCB & hardware | [Board revisions and teardown](docs/hardware/platform.md) |
-| Silicon architecture | [CPU, buses, I/O and Crypto Engine](docs/hardware/silicon.md) |
-| Power & memory | [PMIC, regulators and DRAM](docs/hardware/power-memory.md) |
-| GPIO & UART | [Pinmux, community captures and debug pads](docs/hardware/gpio-debug.md) |
-| Hardware expansion | [FD650, GPIO and peripherals](docs/hardware/expansion.md) |
-| Graphics & media | [Mali-T720, Panfrost, Cedrus, Hantro and DE3](docs/linux/multimedia.md) |
-| Networking | [AC200 PHY and upstream patches](docs/linux/ethernet-ac200.md) |
-| Embedded Linux | [Linux-sunxi, U-Boot, Device Tree and kernel](docs/linux/boot-kernel.md) |
-| Performance | [Thermal limits and DVFS](docs/performance/thermal-dvfs.md) |
-| Security research | [Firmware, BADBOX, Vo1d and ADB IOC scanner → cyber-research](https://github.com/nad-c/x96-allwinner/tree/cyber-research) |
+| Platform | Allwinner H6 / Cortex-A53 / Mali-T720 |
+| Board reference | Tanix TX6; development target T95 MAX |
+| Memory and storage | 4 GB / 32 GB advertised |
+| Current OS | Armbian installed |
+| Current focus | Board inventory, boot baseline, hardware qualification |
+| Security research | [Dedicated cyber-research branch](https://github.com/nad-c/x96-allwinner/tree/cyber-research) |
+| Measured results | [Baseline and limitations](BASELINE.md) |
 
-[Complete documentation](docs/README.md) · [Research roadmap](ROADMAP.md) · [Community research](docs/research/community.md) · [Technical references](docs/research/references.md)
+## Research projects
 
-## Target platform
+### Hardware hacking & silicon
 
-| Component | Reference |
+| Project | What it covers |
 |---|---|
-| SoC | Allwinner H6 |
-| CPU | 4 × Cortex-A53, ARM64 |
-| GPU | Mali-T720 MP2 |
-| Multimedia | Dedicated VPU, DE3 display engine |
-| Memory / storage | 4 GB / 32 GB advertised |
-| Board reference | Tanix TX6 |
-| Development target | T95 MAX / NN33951-MAX |
-| OS | Armbian |
+| [Board investigation](docs/hardware/platform.md) | PCB teardown, hardware variants and component identification. |
+| [H6 silicon](docs/hardware/silicon.md) | CPU, interconnect, integrated I/O, accelerators and hardware security primitives. |
+| [Power and memory](docs/hardware/power-memory.md) | Regulators, PMIC candidates, voltage domains, DRAM initialization and bandwidth. |
+| [GPIO and UART](docs/hardware/gpio-debug.md) | Upstream pinmux, community captures and serial debugging references. |
+| [FD650 and expansion](docs/hardware/expansion.md) | Front-panel display, GPIO, peripheral reuse and expansion candidates. |
 
-Physical regulator, DRAM chip and PCB mapping remain to be confirmed. Silicon capabilities are not equivalent to validated Linux features.
+### Embedded Linux & performance
 
-## Project architecture
+| Project | What it covers |
+|---|---|
+| [Boot and kernel](docs/linux/boot-kernel.md) | Linux-sunxi, U-Boot, SPL, Device Tree and mainline driver integration. |
+| [Graphics and multimedia](docs/linux/multimedia.md) | Mali-T720, Panfrost, hardware decoding, display engine and qualification. |
+| [AC200 Ethernet](docs/linux/ethernet-ac200.md) | Fast Ethernet companion chip, historical patches and upstream work. |
+| [Thermal and DVFS](docs/performance/thermal-dvfs.md) | Cooling, sustained workloads, frequency and temperature correlation. |
+| [Hardware reuse](docs/guides/hardware-reuse.md) | Linux services, monitoring nodes and low-cost SBC alternatives. |
+
+### Cybersecurity, blue team & firmware
+
+| Project | What it covers |
+|---|---|
+| [Firmware reverse engineering](https://github.com/nad-c/x96-allwinner/blob/cyber-research/docs/firmware/reverse-engineering.md) | Static and dynamic Android research; methodology, not yet findings. |
+| [ADB IOC scanner](https://github.com/nad-c/x96-allwinner/blob/cyber-research/scripts/adb-ioc-scan.py) | Read-only checks for documented Android malware indicators. |
+| [Threat intelligence](https://github.com/nad-c/x96-allwinner/blob/cyber-research/docs/threat-intelligence/sources.md) | BADBOX, Vo1d, Corejava and BB2DOOR source references. |
+| [Network forensics](https://github.com/nad-c/x96-allwinner/blob/cyber-research/docs/lab/network-laboratory.md) | Isolated lab design, DNS and traffic analysis. |
+
+## Research lab
 
 ```mermaid
 flowchart LR
-    H["H6 hardware"] --> L["Linux bring-up"]
-    L --> P["Performance qualification"]
-    P --> R["Practical reuse"]
-    H --> S["Firmware security research"]
-    S --> I["IOC detection / forensics"]
+    H["H6 / Armbian"] --> A["Hardware inventory"]
+    A --> B["Linux qualification"]
+    B --> C["Reuse"]
+    D["Authorized Android target"] --> E["Isolated network"]
+    E --> F["ADB / offline analysis"]
+    F --> G["Evidence review"]
 ```
 
-The hardware track lives on **main**. Android threat hunting and firmware analysis live on **[cyber-research](https://github.com/nad-c/x96-allwinner/tree/cyber-research)**.
+The two tracks share the same research goals but have separate working trees. Preserve the existing Linux installation; do not reflash it merely to investigate Android malware.
 
 ## Quick start
 
-Run from the root of a local checkout on the authorized Armbian device:
+From the repository root on the authorized Armbian device:
 
 ```bash
 sh scripts/collect-linux.sh
@@ -65,22 +75,21 @@ mkdir -p evidence
 sh scripts/sample-thermal.sh 300 > evidence/thermal-idle.csv
 ```
 
-See the [qualification guide](docs/guides/getting-started.md) before further experiments. For Android ADB scanning, switch to [the security branch](https://github.com/nad-c/x96-allwinner/tree/cyber-research). Do not reflash the working Linux installation just to run an Android scan.
+See the [qualification guide](docs/guides/getting-started.md). Android tools are in the [security branch](https://github.com/nad-c/x96-allwinner/tree/cyber-research).
 
-## Project layout
+## Documentation & project health
 
-```text
-docs/
-  hardware/       PCB, silicon, GPIO, power, DRAM
-  linux/          Bootloader, kernel, media, Ethernet
-  performance/    Thermal and DVFS
-  guides/         Qualification and reuse
-  research/       Community work and references
-scripts/          Existing passive collectors
-ROADMAP.md        Research progress
-CONTRIBUTING.md   Contribution and evidence rules
-```
+| Resource | Purpose |
+|---|---|
+| [Documentation index](docs/README.md) | All technical notes and original qualification protocols |
+| [Baseline](BASELINE.md) | What is established, what is upstream, what still needs testing |
+| [Roadmap](ROADMAP.md) | Research milestones |
+| [Changelog](CHANGELOG.md) | Significant repository changes |
+| [Community work](docs/research/community.md) | Attribution and historical implementations |
+| [References](docs/research/references.md) | Datasheets, drivers and upstream sources |
+| [Contributing](CONTRIBUTING.md) | Reproducible research |
+| [Security](SECURITY.md) | Evidence handling and disclosure |
+| [Third-party material](THIRD_PARTY.md) | Attribution and reuse constraints |
 
-Existing qualification protocols are retained in the documentation index. Raw evidence, logs, firmware dumps and secrets stay outside Git. No device-level qualification is implied by a documented reference.
+The target is not a production-ready board port. Hardware tests, physical pin mapping and the active kernel baseline remain pending. Raw captures, firmware dumps, credentials and identifying data stay outside Git.
 
-**[Documentation index](docs/README.md) · [Cyber research](https://github.com/nad-c/x96-allwinner/tree/cyber-research)**
