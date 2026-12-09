@@ -2,11 +2,7 @@
 
 [Project home](../../README.md) · [Documentation index](../README.md)
 
-## Getting Started
-
-The existing Armbian environment is the starting point.
-
-No additional flash is required for initial qualification.
+Start with the running Armbian installation. No need to flash again.
 
 ### System collection
 
@@ -119,6 +115,4 @@ The current collectors require physical target validation.
 | Ftrace | Kernel tracing |
 | OpenSSL | Crypto qualification |
 
-The toolchain is selected according to each research track rather than installed indiscriminately. Ghidra, JADX, APKTool, Binwalk, ADB, Wireshark, Zeek and YARA are documented in the cyber branch.
-
----
+Install only the tools needed for the test. Ghidra, JADX, APKTool, Binwalk, ADB, Wireshark, Zeek and YARA are documented in the cyber branch.

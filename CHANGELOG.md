@@ -1,9 +1,8 @@
-# Changelog
+# Changes
 
-## 2026-12-09 — Research navigation
+## 2026-12-09
 
-- Reorganized the detailed hardware README into indexed technical notes by domain, retaining images, diagrams, tables and references.
-- Added categorized project navigation, a baseline, security policy and attribution guidance.
-- Separated Android firmware research into `cyber-research`; preserved existing Linux collectors and history.
-
-Earlier versions are available in the Git history. See [roadmap](ROADMAP.md) for uncompleted work.
+- Split the hardware notes by subsystem and moved Android analysis to `cyber-research`.
+- Added passive Linux collectors and the ADB IOC scanner documentation.
+- Expanded Git exclusions for local files and raw evidence.
+- Simplified the documentation and corrected repository links.

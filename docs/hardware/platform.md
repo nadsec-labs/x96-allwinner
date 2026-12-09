@@ -2,11 +2,7 @@
 
 [Project home](../../README.md) · [Documentation index](../README.md)
 
-## Target Hardware
-
-The repository retains its historical `x96-allwinner` name.
-
-Development currently focuses on the Allwinner H6 ecosystem, using the Tanix TX6 board configuration as the reference for the T95 MAX development platform.
+The box is a T95 MAX. The Tanix TX6 is the closest H6 board reference used here; the actual PCB still needs identifying.
 
 | Component | Specification / Reference |
 |---|---|
@@ -30,7 +26,7 @@ Development currently focuses on the Allwinner H6 ecosystem, using the Tanix TX6
 | Linux distribution | Armbian |
 | Device Tree | `sun50i-h6-tanix-tx6` |
 
-Commercial specifications, upstream hardware descriptions and physical component identification are treated as separate sources of information. The tables and community findings below are research references; runtime functionality and actual PCB components are not established until measured on the development board. The linked upstream revisions, specifications and remote photographs should be checked when used in a build or hardware procedure.
+The table combines advertised specifications and TX6 source data. It is not a measured inventory of this box.
 
 ---
 
@@ -46,9 +42,7 @@ Commercial specifications, upstream hardware descriptions and physical component
 
 *Figure 2 — Reverse side of a TX6 4+32 GB board. Photograph: ZNDS community.*
 
-The available photographs reveal several hardware layouts within the H6 TV box ecosystem.
-
-PCB revisions are particularly important because different manufacturing runs may use different:
+Different TX6 board revisions may have different:
 
 - DRAM chips.
 - eMMC devices.
@@ -96,6 +90,4 @@ PCB
       +-- Recovery interfaces
 ```
 
-The reference photographs are not a substitute for inspecting the actual development board. Third-party photographs are linked to their original sources rather than copied into the repository.
-
----
+These are other people's boards, not photos of this unit.

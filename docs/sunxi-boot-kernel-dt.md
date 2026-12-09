@@ -29,7 +29,7 @@ Relever uname -a, architecture, version Android/Linux, config réelle (/proc/con
 
 ## DTS/DTSI/DTB
 
-DTS = description carte, DTSI = description partagée SoC, DTB = forme binaire. DTP interprété ici comme Device Tree, à confirmer si autre signification.
+DTS = description carte, DTSI = description partagée SoC, DTB = forme binaire. 
 
 Extraire le DT effectivement démarré avec dtc -I fs -O dts /sys/firmware/devicetree/base (si disponible). Comparer au DTB d'origine du firmware; plusieurs DTB/overlays peuvent exister. Conserver les originaux localement, expurger identifiants et bootargs avant partage. Le DTS décompilé ne restitue pas les macros, labels et includes d'origine.
 
@@ -54,4 +54,4 @@ Créer un DTS carte spécifique à partir du DTSI SoC correspondant seulement ap
 | G4 Périphériques | Réseau, USB, GPU, VPU et audio testés individuellement |
 | G5 Endurance | Reboots répétés, charge stable, erreurs et throttling caractérisés |
 
-État courant : Armbian déjà flashé selon le propriétaire. Les preuves de démarrage, versions SPL/U-Boot/kernel, DTB actif et résultats des tests restent à collecter. G0 à G5 restent non validés sur preuves; pas de nouveau flash. Les hypothèses H616 ci-dessus sont historiques et hors du plan actif H6/Tanix TX6.
+État courant : Armbian déjà installé. Les preuves de démarrage, versions SPL/U-Boot/kernel, DTB actif et résultats des tests restent à collecter. G0 à G5 restent non validés sur preuves; pas de nouveau flash. Les hypothèses H616 ci-dessus sont historiques et hors du plan actif H6/Tanix TX6.

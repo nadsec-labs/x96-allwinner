@@ -10,6 +10,6 @@
 | Guides | [Getting started](guides/getting-started.md) · [Hardware reuse](guides/hardware-reuse.md) |
 | Research | [Community work](research/community.md) · [References](research/references.md) |
 | Qualification protocols | [Hardware](hardware-qualification.md) · [Boot and kernel](sunxi-boot-kernel-dt.md) · [Target baseline](target-h6-tanix-tx6.md) |
-| Cybersecurity | [Dedicated research branch](https://github.com/nad-c/x96-allwinner/tree/cyber-research) |
+| Cybersecurity | [Dedicated research branch](https://github.com/nadsec-labs/x96-allwinner/tree/cyber-research) |
 
-Community board photographs, historical results and silicon capabilities are references, not measurements on our PCB. Check electrical limits and active software before hardware changes. Commands in the guides run from the repository root.
+The board photos and upstream notes are references, not measurements of this box. Run commands from the repository root.

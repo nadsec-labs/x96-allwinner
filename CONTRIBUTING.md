@@ -1,45 +1,7 @@
-# Contributing & responsible research
+# Contributing
 
-[Project home](README.md)
+If you have an H6 box, PCB photos, chip markings, a working DTB or boot logs are particularly useful. Patches for AC200, FD650, GPU/VPU support and U-Boot are welcome too.
 
-## Contributing
+Include the board revision, kernel and bootloader versions, and the test conditions. If something failed, say how it failed. Remove serial numbers, credentials and other private data before sharing logs.
 
-Contributions from the Linux-sunxi, embedded Linux, hardware hacking and cybersecurity communities are welcome.
-
-Useful contributions include:
-
-- PCB photographs.
-- Board revision identification.
-- Component datasheets.
-- GPIO maps.
-- UART captures.
-- PMIC identification.
-- DRAM configurations.
-- Bootloader patches.
-- Device Tree overlays.
-- Kernel improvements.
-- AC200 driver support.
-- FD650 integration.
-- GPU and VPU findings.
-- Thermal measurements.
-- Power measurements.
-
-For firmware security contributions, use `cyber-research`.
-
-Each contribution should document the hardware revision, software configuration and experimental conditions.
-
-Failed experiments are valuable research artifacts.
-
----
-
-## Responsible Research
-
-Hardware and firmware investigations are conducted on authorized devices within controlled environments.
-
-Sensitive network captures, credentials, private keys, device-specific secrets and unauthorized proprietary firmware images are excluded from the repository.
-
-Working configurations, electrical limits, thermal protections and recovery mechanisms are preserved.
-
-Third-party contributions retain their original attribution and license requirements.
-
----
+For Android firmware work, use the [cyber-research branch](https://github.com/nadsec-labs/x96-allwinner/tree/cyber-research). See [SECURITY.md](SECURITY.md) for sensitive reports. Credit the original source of third-party code and photos.

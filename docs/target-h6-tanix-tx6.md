@@ -36,7 +36,7 @@ Référence de travail : sun50i-h6-tanix-tx6. Le nom commercial T95 MAX NN33951-
 
 Certaines pages n'étaient accessibles que par les extraits indexés. Les références master sont évolutives. Avant build, récupérer les sources intégrales et figer les SHA/tags. La série Ethernet est identifiée comme proposition, pas comme fonctionnalité intégrée à une version publiée.
 
-## Plan d'exécution sur Lenovo
+## Vérifications sur la carte
 
 1. Relever model et compatible du DT démarré, uname, logs SPL, capacité mémoire et marquages PCB/SoC/DRAM/régulateurs. Distinguer DT de référence et DT effectivement utilisé.
 2. Comparer les sources Linux LTS candidates (6.12 et 6.18 à vérifier sur kernel.org) et les tags U-Boot maintenus; relever SHA, dépendances TF-A BL31, defconfig et patchs AC200. U-Boot 2025.01 sert seulement de témoin de configuration, pas de choix production.
@@ -48,7 +48,7 @@ Certaines pages n'étaient accessibles que par les extraits indexés. Les réfé
 
 ## Statut
 
-Référence de portage fixée. Aucun build, test physique, mesure de tension, validation de capacité RAM, test thermique ou flash exécuté dans cette session.
+Référence de portage fixée. Aucun build, test physique, mesure de tension, validation de capacité RAM, test thermique ou flash exécuté sur la carte.
 
 ## Veille vérifiée — 09/12/2026
 
@@ -72,4 +72,4 @@ Référence de portage fixée. Aucun build, test physique, mesure de tension, va
 
 ### Décision
 
-Armbian est déjà flashé selon le propriétaire. Ne pas reflasher. Priorité à l'inventaire de l'installation réelle, à sa sauvegarde et à la qualification thermique, RAM, stockage, GPU/VPU et réseau. Les images recensées restent uniquement des références comparatives. Ne présumer ni la version du noyau installé ni le support de démarrage. Aucun téléchargement, build, test ou flash effectué dans cette session. Les pages indexées ne valent pas vérification des binaires.
+Armbian est déjà installé. Ne pas reflasher. Priorité à l'inventaire de l'installation réelle, à sa sauvegarde et à la qualification thermique, RAM, stockage, GPU/VPU et réseau. Les images recensées restent uniquement des références comparatives. Ne présumer ni la version du noyau installé ni le support de démarrage. Aucun téléchargement, build, test ou flash effectué sur la carte. Les images n'ont pas été téléchargées ni testées.

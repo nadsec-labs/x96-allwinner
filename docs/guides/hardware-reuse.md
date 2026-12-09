@@ -1,48 +1,16 @@
-# Repurposing the TV box
+# What to do with the box
 
-[Project home](../../README.md) · [Documentation index](../README.md)
+The original idea was to find a cheaper alternative to a Raspberry Pi. A small headless Linux server is the first thing worth trying, provided Ethernet and storage are stable.
 
-## Hardware Repurposing
+Other uses depend on what the hardware tests show:
 
-The long-term objective is to transform the TV box into a useful Linux computing node.
-
-| Workload | Main hardware dependency |
+| Use | Check first |
 |---|---|
-| Linux microserver | CPU / RAM / storage |
-| Lightweight desktop | GPU / display |
-| DNS filtering | Network |
-| Git server | Storage |
-| Network monitoring | Ethernet / USB |
-| VPN gateway | CPU / Crypto Engine |
-| Security lab node | Linux / networking |
-| IoT gateway | GPIO / UART / I2C |
-| Edge computing | CPU / memory |
-| Hardware monitoring | GPIO / FD650 |
-| Lightweight containers | RAM / kernel |
-| Multimedia player | VPU / DE3 |
-| Video processing | Hardware codecs |
-| Low-cost SBC alternative | Overall stability |
+| DNS filtering, Git server or monitoring | Network, RAM, storage |
+| Lightweight desktop or media player | DRM, Panfrost, hardware decoding |
+| VPN | CPU throughput and crypto acceleration |
+| GPIO / IoT gateway | Pinmux, voltage levels and available pads |
+| Containers | RAM and kernel features |
+| Front-panel status display | FD650 support |
 
-### Example headless configuration
-
-```mermaid
-flowchart LR
-    TV["Allwinner H6 Linux node"]
-    SSD["USB 3.0 SSD"]
-    LAN["Isolated network"]
-    DISP["FD650 status display"]
-    FAN["Cooling controller"]
-    SVC["Linux services"]
-
-    SSD --- TV
-    LAN --- TV
-    TV --> DISP
-    TV --> FAN
-    TV --> SVC
-```
-
-The example represents a proposed configuration.
-
-Its feasibility depends on hardware qualification, especially power delivery, cooling and GPIO accessibility.
-
----
+A USB 3.0 SSD might help with storage. The existing display could show temperature or service status if its driver works. Any fan would need a suitable driver circuit and power supply. None of these configurations has been tested on this board yet.

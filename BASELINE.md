@@ -1,13 +1,15 @@
-# Hardware qualification baseline
+# Current status
 
-| Item | Status |
+Armbian is installed. There is no new boot log or hardware test result in the repository yet.
+
+| Item | What we know |
 |---|---|
-| Armbian installation | Established project starting point |
-| H6 / TX6 board configuration | Reference; physical PCB identity pending |
-| RAM and eMMC capacity | Advertised, not independently measured |
-| PMIC and power rails | Reference topology only; component identity pending |
-| UART and GPIO | Community and upstream references; physical mapping pending |
-| Linux kernel, boot medium, DTB | Active installation inventory pending |
-| GPU/VPU, AC200, thermal and DVFS | Driver candidates and test methodology; target results pending |
+| SoC / board | H6 / Tanix TX6 is the working reference; PCB identity still needs checking. |
+| RAM / storage | Advertised as 4 GB / 32 GB; not measured. |
+| Power | TX6 DTS describes a shared CPU/GPU rail. Actual regulator and voltage unknown. |
+| GPIO / UART | Upstream and community pin maps are available; physical pads unverified. |
+| Linux | Need kernel version, boot medium, DTB and boot logs. |
+| GPU, VPU, Ethernet | Driver references available; no recorded tests on this box. |
+| Thermals | No sustained-load measurements yet. |
 
-See the [original qualification protocol](docs/hardware-qualification.md), [target notes](docs/target-h6-tanix-tx6.md) and [roadmap](ROADMAP.md). No benchmark or successful peripheral test is implied by a documented reference. Preserve the working installation and verify electrical limits before any hardware change.
+Start with the [hardware inventory](docs/hardware-qualification.md) and [TX6 source notes](docs/target-h6-tanix-tx6.md).
