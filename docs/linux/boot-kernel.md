@@ -4,7 +4,7 @@
 
 ## Linux-sunxi
 
-The project builds upon the Linux-sunxi ecosystem, which provides open-source support and technical documentation for Allwinner SoCs.
+Linux-sunxi maintains the documentation and upstream support used here.
 
 ### Software architecture
 
@@ -62,7 +62,7 @@ Resources:
 
 ## Boot Chain Engineering
 
-The initial Armbian installation establishes the starting point for further board support development.
+Start with the existing Armbian installation.
 
 ### Reference boot architecture
 
@@ -122,7 +122,7 @@ Sources:
 - Root filesystem discovery.
 - Recovery mechanisms.
 
-The working Armbian installation is preserved while the active boot chain and historical patches are consolidated.
+Keep the working installation. First record its boot chain and recover earlier patches.
 
 ---
 
@@ -216,8 +216,6 @@ A board-specific Device Tree must reflect actual hardware rather than the capabi
 
 ## Kernel Development
 
-The kernel investigation focuses on integrating the different H6 hardware blocks into a maintainable Linux environment.
-
 ### Historical Linux 5.7 port
 
 The `ktkd/linux-5.7-h6-mainline` project provides a historical H6 TV box patch collection.
@@ -244,7 +242,7 @@ The project targets Linux 5.7-rc6 and documents a set of working subsystems on i
 
 These results belong to the historical implementation, not the current development board.
 
-The patch collection is used as research material for understanding previous solutions and driver dependencies.
+Use these patches as a reference, not as a ready-to-apply patchset for a current kernel.
 
 Linux 5.7 is not a suitable maintained production target.
 
@@ -283,5 +281,3 @@ Linux 5.7 is not a suitable maintained production target.
 - Backport only required changes.
 - Validate Device Tree bindings.
 - Establish reproducible builds.
-
----

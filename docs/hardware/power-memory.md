@@ -4,8 +4,6 @@
 
 ## Power Management
 
-The H6 power architecture is critical to boot stability, DRAM operation, frequency scaling and thermal behavior.
-
 ### Reference power topology
 
 The Tanix common Device Tree describes a fixed regulator shared by the CPU and GPU.
@@ -51,7 +49,7 @@ flowchart TD
 
 Not every H6 board implements power management through the same PMIC architecture.
 
-Other Allwinner platforms use programmable PMIC families, including AXP devices. Their presence cannot be assumed on the Tanix reference PCB.
+An AXP PMIC is possible on some Allwinner boards, but I haven't identified one on this PCB.
 
 The physical research must identify:
 
@@ -68,7 +66,7 @@ The physical research must identify:
 
 ### Device Tree interpretation
 
-The fixed-regulator declaration describes an electrical supply constraint from Linux's perspective. It does not identify the physical regulator IC or prove that a particular PMIC is installed.
+A fixed-regulator node tells Linux what supply to expect; it doesn't identify the chip providing it.
 
 ### Linux enumeration
 
@@ -80,7 +78,7 @@ cat /sys/kernel/debug/regulator/regulator_summary
 
 The second command requires the appropriate kernel debugging interface and permissions.
 
-The electrical investigation remains non-destructive until the actual component references and voltage domains have been established. Reference voltages are not instructions to apply those voltages to the board.
+Identify the regulator and measure the rails before changing anything. Do not apply a voltage taken from another board's DTS.
 
 ---
 
@@ -137,8 +135,6 @@ Memory initialization occurs before the Linux kernel. An incompatible SPL DRAM c
 
 The 2019 LibreELEC discussion documents early difficulties adapting U-Boot to DDR3-based TX6 hardware. The technical teardown also identifies eight Samsung memory devices on one 4 GB TX6 variant.
 
-These findings explain why a board-specific SPL and DRAM configuration matter more than the commercial TV box name.
-
 ### Research objectives
 
 - Physical DRAM references.
@@ -152,5 +148,3 @@ These findings explain why a board-specific SPL and DRAM configuration matter mo
 - Memory bandwidth.
 - CPU/GPU/VPU contention.
 - Temperature-dependent stability.
-
----

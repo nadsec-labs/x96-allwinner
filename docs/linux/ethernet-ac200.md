@@ -24,7 +24,7 @@ flowchart LR
     SID -.-> AC
 ```
 
-Although the H6 contains a Gigabit Ethernet MAC, the reference board's physical Ethernet implementation is limited to 100 Mbps.
+The H6 MAC is Gigabit-capable, but TX6 uses a 100 Mbps PHY.
 
 ### Historical community implementation
 
@@ -57,8 +57,6 @@ Relevant references:
 - [Original patch series](https://lists.openwall.net/linux-kernel/2026/11/15/1056)
 - [Maintainer acceptance](https://lists.openwall.net/linux-kernel/2026/11/16/2782)
 
-Acceptance into a development branch does not establish availability in the currently installed Armbian kernel.
+A patch in a development branch may not be in the installed kernel.
 
-The selected kernel must be checked for both the AC200 drivers and the associated Device Tree changes.
-
----
+Check both the driver and DTS changes in the kernel you intend to use.

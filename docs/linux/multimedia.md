@@ -21,7 +21,7 @@ The Mali-T720 belongs to the ARM Midgard GPU family. It shares system memory wit
 | OpenCL | Rusticl, build-dependent; to qualify |
 | Vulkan | No PanVK support for T720 |
 
-Vendor graphics specifications and open-source driver capabilities must not be confused.
+The table below describes the hardware. Mesa support is listed separately.
 
 ### Graphics software stack
 
@@ -77,8 +77,6 @@ A renderer identifying itself as `llvmpipe` indicates software rendering rather 
 
 The H6 integrates dedicated video processing hardware that operates independently of the Mali GPU.
 
-The distinction between graphics rendering, video decoding, encoding and display composition is essential.
-
 ### Hardware decoding
 
 Conservative capability references from the H6 V200 datasheet; the precise profiles and limits must be validated:
@@ -107,7 +105,7 @@ Conservative capability references from the H6 V200 datasheet; the precise profi
 | HEVC | Not documented |
 | AV1 | Not documented |
 
-Earlier H6 commercial briefs mention higher multimedia limits. The V200 technical datasheet is used as the conservative qualification reference.
+The figures here use the V200 datasheet rather than the higher limits in earlier marketing briefs.
 
 ### Linux driver architecture
 
@@ -228,5 +226,3 @@ Research includes:
 - Additional display interface feasibility.
 
 The RGB LCD capabilities documented at SoC level are not necessarily routed on the TV box.
-
----

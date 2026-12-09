@@ -10,7 +10,7 @@
 
 The original TX6 teardown documents a relatively compact heatsink and a thermal transfer arrangement involving the enclosure.
 
-Such cooling systems may be adequate for intermittent multimedia usage but require qualification for sustained general-purpose computation.
+The small heatsink may be a bottleneck under sustained CPU load. Measure before changing it.
 
 ### DVFS architecture
 
@@ -92,7 +92,7 @@ sh scripts/sample-thermal.sh 300 \
 | Combined load | Active | Active | Active | Measure |
 | Recovery | Idle | Idle | Idle | Measure |
 
-Combined workloads are performed only after individual subsystems and safe operating limits have been established.
+Test CPU, GPU and VPU separately before combining loads.
 
 ### Cooling research
 
@@ -108,5 +108,3 @@ Combined workloads are performed only after individual subsystems and safe opera
 The objective is sustained performance within safe electrical and thermal conditions.
 
 Thermal protections remain enabled.
-
----

@@ -4,7 +4,7 @@
 
 ## Allwinner H6 Architecture
 
-The H6 is a multimedia-oriented System-on-Chip integrating multiple autonomous hardware engines around an ARM64 CPU cluster.
+The H6 combines an ARM64 CPU cluster with dedicated graphics, video, display and I/O blocks.
 
 ### Silicon block diagram
 
@@ -43,7 +43,7 @@ flowchart TB
     IO --- GPIO
 ```
 
-This diagram represents the logical subsystem architecture, rather than the physical PCB routing.
+Logical SoC layout (not a PCB schematic).
 
 See the official silicon block diagram in the [Allwinner H6 V200 Datasheet](https://files.pine64.org/doc/datasheet/pine-h64/Allwinner_H6%20V200_Datasheet_V1.1.pdf#page=25).
 
@@ -93,8 +93,6 @@ A successful Linux boot does not establish that every hardware engine is operati
 | Security extensions | TrustZone |
 | Frequency scaling | CPUFreq / DVFS |
 
-The Cortex-A53 cluster provides a reasonable foundation for lightweight Linux services and embedded workloads.
-
 Research focuses on sustained rather than advertised performance:
 
 - Single-thread and multicore throughput.
@@ -116,7 +114,7 @@ Virtualization depends on the exception level exposed by the boot firmware and k
 
 The H6 does not use a discrete southbridge in the traditional x86 sense.
 
-Equivalent peripheral functions are integrated directly into the SoC and connected through its internal bus fabric.
+The peripheral controllers sit on the SoC's internal bus.
 
 ### High-speed interfaces
 
@@ -155,7 +153,7 @@ Equivalent peripheral functions are integrated directly into the SoC and connect
 
 The H6 PCIe controller has documented address-mapping limitations, including a restricted CPU-visible PCIe window.
 
-These limitations complicate conventional Linux driver integration. PCIe-based expansion, NVMe and external accelerators are therefore exploratory research rather than usable out-of-the-box features.
+The address window limits driver compatibility. NVMe and external accelerators have not been tested here.
 
 USB 3.0 provides a more realistic expansion path for:
 
@@ -185,7 +183,7 @@ USB 3.0 provides a more realistic expansion path for:
 
 ## Hardware Security
 
-The H6 integrates dedicated security-related hardware that can potentially be leveraged by the Linux stack.
+The H6 includes a Crypto Engine and ARM security extensions.
 
 | Component | Function |
 |---|---|
@@ -222,10 +220,8 @@ cat /proc/crypto
 openssl speed -evp aes-128-cbc
 ```
 
-These commands provide initial information about exposed algorithms and software-visible performance.
+These commands list algorithms and measure software-visible throughput.
 
-Hardware acceleration requires separate confirmation of the selected implementation and kernel driver. Potential applications include VPN workloads, encrypted storage and lightweight network security appliances.
+Check the selected driver before attributing any OpenSSL throughput to the Crypto Engine.
 
-For Android firmware reverse engineering, malware analysis, C2 detection, and the security laboratory, see the dedicated [cyber-research branch](https://github.com/nad-c/x96-allwinner/tree/cyber-research).
-
----
+For Android firmware reverse engineering, malware analysis, C2 detection, and the security laboratory, see the dedicated [cyber-research branch](https://github.com/nadsec-labs/x96-allwinner/tree/cyber-research).

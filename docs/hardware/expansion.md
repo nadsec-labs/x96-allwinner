@@ -8,7 +8,7 @@
 
 *Figure 4 — Original TX6 seven-segment display. Source: Kirich technical teardown.*
 
-One of the most useful hardware reuse opportunities is the original front-panel LED display.
+I'd like to reuse the original LED display for system status.
 
 ### Community reverse engineering
 
@@ -144,7 +144,7 @@ flowchart TD
     SYS --> AGENT --> DRV --> LED
 ```
 
-The original display becomes a useful embedded monitoring interface without adding another external screen.
+If the driver works on this PCB, the display could show status without an extra screen.
 
 The existing overlay must be compared with the active Device Tree to avoid duplicate GPIO consumers.
 
@@ -152,7 +152,7 @@ The existing overlay must be compared with the active Device Tree to avoid dupli
 
 ## Hardware Expansion
 
-The GPIO research opens several possibilities for extending the platform beyond its original multimedia function.
+Possible additions once the pins are mapped:
 
 | Interface | Potential extension |
 |---|---|
@@ -181,5 +181,3 @@ Candidate peripheral modules:
 These extensions depend on accessible physical signals, compatible voltage levels and available pinmux functions.
 
 A GPIO-controlled fan also requires an appropriate driver circuit and independent power considerations.
-
----

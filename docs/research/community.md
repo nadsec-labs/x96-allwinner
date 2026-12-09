@@ -4,7 +4,7 @@
 
 ## Community Contributions
 
-This project builds on years of work carried out by the Linux-sunxi, Armbian, LibreELEC, U-Boot and Mesa communities.
+Useful prior work on H6 boxes, in chronological order.
 
 ### Research timeline
 
@@ -36,7 +36,7 @@ This project builds on years of work carried out by the Linux-sunxi, Armbian, Li
 | AC200 patches | Track maintained kernel support |
 | Runtime pinctrl capture | Compare GPIO ownership |
 
-Historical fixes are valuable research artifacts, but they are not automatically compatible with current kernel versions.
+Check patch compatibility against the kernel tag before applying old fixes.
 
 External code remains subject to its original license and contributor attribution.
 
@@ -44,8 +44,6 @@ External code remains subject to its original license and contributor attributio
 
 ## Acknowledgements
 
-Special thanks to the Linux-sunxi, Armbian, LibreELEC, U-Boot, Mesa and embedded Linux communities.
+Thanks to the Linux-sunxi, Armbian, LibreELEC, U-Boot and Mesa communities.
 
-In particular, the work published by Jernej Skrabec, Chen-Yu Tsai, Jean-François Lessard, ukmark62, ktkd, Kirich and other community contributors provides valuable technical foundations for this research.
-
----
+In particular, thanks to Jernej Skrabec, Chen-Yu Tsai, Jean-François Lessard, ukmark62, ktkd and Kirich for the work linked here.

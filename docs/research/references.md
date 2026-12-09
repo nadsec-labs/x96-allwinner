@@ -2,8 +2,6 @@
 
 [Project home](../../README.md) · [Documentation index](../README.md)
 
-## Technical References
-
 ### Allwinner documentation
 
 - [H6 V200 Datasheet Rev. 1.1](https://files.pine64.org/doc/datasheet/pine-h64/Allwinner_H6%20V200_Datasheet_V1.1.pdf)
@@ -67,5 +65,3 @@
 - [November 2026 AC200 patch series](https://lists.openwall.net/linux-kernel/2026/11/15/1056)
 - [AC200 companion chip commit](https://git.kernel.org/sunxi/linux/c/16272a829005)
 - [Tanix Ethernet commit](https://git.kernel.org/sunxi/linux/c/836398c4e1f2)
-
----

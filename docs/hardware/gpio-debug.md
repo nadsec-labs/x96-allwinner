@@ -4,7 +4,7 @@
 
 ## GPIO and Pinmux
 
-Recovering undocumented GPIO interfaces could turn the TV box into a more conventional embedded development platform.
+The goal is to find which GPIO lines are actually accessible on the PCB.
 
 The H6 provides two pin controller domains:
 
@@ -57,7 +57,7 @@ The availability of a pin depends on:
 | PC bank | eMMC-related signals | H6 pinctrl |
 | PD bank | Peripheral functions | H6 pinctrl |
 
-This is a logical GPIO map reconstructed from existing community work and upstream source code. It does not yet identify every physical test pad on the development PCB.
+This pin map comes from upstream sources and community reports. The physical pads on this box remain unidentified.
 
 ### Historical vendor FEX
 
@@ -93,8 +93,6 @@ Selected observations from that capture:
 | PH2 | GPIO consumer |
 | PH5-PH6 | Unclaimed in that configuration |
 | PG0-PG7 | Unclaimed in that configuration |
-
-The results demonstrate how Linux runtime inspection can complement schematic and Device Tree research.
 
 An unclaimed GPIO is not necessarily electrically free. It may still be connected to an undocumented peripheral.
 
@@ -175,7 +173,7 @@ GPIO lines are not indiscriminately toggled, particularly when they may control 
 
 ## UART Reverse Engineering
 
-Serial access is essential for investigating early boot and undocumented ARM hardware.
+UART is useful for catching SPL and U-Boot errors before Linux starts.
 
 ### Community discovery — June 2019
 
@@ -187,7 +185,7 @@ The discovery followed an initial incorrect TX assignment that prevented readabl
 
 ### Reported reference footprint
 
-The following diagram reconstructs the orientation described in the original forum post; it is not a board-specific wiring diagram.
+The sketch below follows the orientation in the original forum post.
 
 ```text
 Reference photograph orientation
@@ -213,7 +211,7 @@ Reported footprint order:
 
 Pins 2 and 3 were not used in that investigation. Their functions remain unspecified.
 
-This ordering is specific to the photographed PCB orientation and must not be applied blindly to another revision. Check the original photograph and establish signal identity independently before connecting anything.
+Check the photo and identify each signal on your board before wiring the adapter.
 
 ### Reference UART configuration
 
@@ -265,5 +263,3 @@ The actual logic voltage must be measured before connecting an adapter. Initial 
 - Driver probe errors.
 - Cold boot failures.
 - Kernel panics.
-
----
