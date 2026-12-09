@@ -1,6 +1,6 @@
 # Qualification matérielle H6 / référence Tanix TX6
 
-État courant : Armbian déjà flashé (information propriétaire). Référence de travail H6/Tanix TX6. Les relevés physiques et logs ne sont pas encore disponibles dans le dépôt. Commencer par le système installé, sans nouveau flash ni retour à Android.
+État courant : Armbian déjà installé. Référence de travail H6/Tanix TX6. Les relevés physiques et logs ne sont pas encore disponibles dans le dépôt. Commencer par le système installé, sans nouveau flash ni retour à Android.
 
 ## Registre de qualification
 

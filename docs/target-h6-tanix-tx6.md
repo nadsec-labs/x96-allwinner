@@ -2,7 +2,7 @@
 
 ## Décision de cible (09/12/2026)
 
-Référence fournie par le propriétaire : sun50i-h6-tanix-tx6. Le nom commercial T95 MAX NN33951-MAX et les capacités annoncées 4 Go / 32 Go sont conservés comme informations commerciales, non mesures. Le dépôt conserve son nom historique x96-allwinner. La référence DTB ne démontre pas à elle seule une identité PCB Tanix TX6 : les différences de carte restent à relever. H616, H618, H313 et Mali-G31 sont écartés du plan actif.
+Référence de travail : sun50i-h6-tanix-tx6. Le nom commercial T95 MAX NN33951-MAX et les capacités annoncées 4 Go / 32 Go sont conservés comme informations commerciales, non mesures. Le dépôt conserve son nom historique x96-allwinner. La référence DTB ne démontre pas à elle seule une identité PCB Tanix TX6 : les différences de carte restent à relever. H616, H618, H313 et Mali-G31 sont écartés du plan actif.
 
 ## Baseline amont
 
