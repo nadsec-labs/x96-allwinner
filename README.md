@@ -1,87 +1,70 @@
-# X96 Allwinner — Embedded Security Research
+# X96 Allwinner — Embedded Security
 
-![Research](https://img.shields.io/badge/Research-Embedded_Security-black)
-![Detection](https://img.shields.io/badge/Detection-ADB_IOC_Scanner-red)
-![Status](https://img.shields.io/badge/Status-Active_Research-orange)
+![Research](https://img.shields.io/badge/Research-Embedded_Security-black) ![Detection](https://img.shields.io/badge/Detection-ADB_IOC_Scanner-red) ![Status](https://img.shields.io/badge/Status-Active_Research-orange)
 
-Android TV boxes provide a useful case study in embedded security and software supply-chain risk. This branch investigates the original Android firmware, privileged components, persistence mechanisms and network behavior of commodity TV boxes.
+> Investigate the firmware. Trace the behavior. Preserve the evidence.
 
-The hardware and Linux bring-up research is maintained separately in [main](https://github.com/nad-c/x96-allwinner/tree/main).
+An isolated research track for Android TV box firmware, supply-chain security, publicly documented malware indicators and defensive network analysis.
 
-## Research tracks
+**[Hardware & Linux → main](https://github.com/nad-c/x96-allwinner/tree/main)**
 
-| Area | Scope |
+## Research areas
+
+| Track | Start here |
 |---|---|
-| Firmware reverse engineering | APK, ELF, native libraries and firmware integrity |
-| Malware analysis | Corejava/BADBOX, Vo1d, BB2DOOR and BADBOX 3.0 |
-| Threat intelligence | Public, sourced indicators of compromise |
-| Threat hunting | Read-only ADB enumeration and IOC correlation |
-| Network forensics | Device-scoped DNS, socket and firewall evidence |
-| Detection engineering | Future YARA, Sigma, Suricata and Zeek rules |
-| Supply-chain security | Firmware provenance, trusted baselines and reproducibility |
+| Firmware reverse engineering | [Static and dynamic analysis](docs/firmware/reverse-engineering.md) |
+| Threat intelligence | [BADBOX, Corejava, Vo1d and BB2DOOR sources](docs/threat-intelligence/sources.md) |
+| Detection engineering | [ADB IOC scanner guide](docs/detection/adb-ioc-scanner.md) |
+| Network forensics | [Isolated laboratory, DNS and traffic analysis](docs/lab/network-laboratory.md) |
 
-## Research methodology
+[Documentation index](docs/README.md) · [Roadmap](ROADMAP.md) · [Security policy](SECURITY.md)
 
-- [Firmware reverse engineering and isolated security laboratory](docs/firmware-security-research.md)
-- [ADB IOC scanner technical guide](docs/android-ioc-scanner.md)
+## Available tool — ADB IOC scanner
 
-## ADB IOC scanner
+A read-only Python tool for authorized Android devices. It checks selected persistence paths, package and process identifiers, known malware hashes, visible network references and existing text logs.
 
-The existing Python scanner correlates selected public file, hash, package, process and network indicators without contacting malicious infrastructure or modifying the target.
+- [Source code](scripts/adb-ioc-scan.py)
+- [Offline regression tests](tests/test_adb_ioc_scan.py)
+- [Detection coverage and report interpretation](docs/detection/adb-ioc-scanner.md)
 
 ```bash
 adb devices -l
 python scripts/adb-ioc-scan.py --serial DEVICE_SERIAL --out evidence/android-ioc-report.json
 ```
 
-To correlate existing target-scoped firewall and DNS logs:
+Run from the root of this branch. Python 3.9+ and ADB are required. The scanner needs an existing authorized Android connection; do not reflash Armbian to use it.
 
 ```bash
-python scripts/adb-ioc-scan.py --serial DEVICE_SERIAL --network-log evidence/dns.log --network-log evidence/firewall.log --out evidence/android-ioc-correlated.json
-```
-
-See the [technical guide](docs/android-ioc-scanner.md) for requirements, coverage, interpretation, threat intelligence references and limitations.
-
-The original Android environment is required for ADB scanning. Preserve the existing Armbian installation; do not reflash it merely to run this tool.
-
-## Repository layout
-
-```text
-.
-├── README.md
-├── SECURITY.md
-├── .gitignore
-├── docs/
-│   ├── android-ioc-scanner.md
-│   └── firmware-security-research.md
-├── scripts/
-│   └── adb-ioc-scan.py
-└── tests/
-    └── test_adb_ioc_scan.py
-```
-
-## Validation
-
-```bash
-python -m py_compile scripts/adb-ioc-scan.py
 python -m unittest discover -s tests -v
 ```
 
-Real-device validation remains pending. The IOC corpus is a curated subset of public research. A negative result does not establish that the firmware is clean.
+Real-device validation remains pending. A negative result does not establish firmware integrity.
 
-## Roadmap
+## Research workflow
 
-- [x] Initial read-only ADB IOC scanner and documentation
-- [x] Offline matching regression tests added
-- [ ] Physical Android device validation
-- [ ] Versioned and independently reviewable IOC corpus
-- [ ] Offline firmware integrity baseline
-- [ ] Static and dynamic analysis workflows
-- [ ] Network detection rules and test fixtures
-- [ ] Sanitized, reproducible findings
+```mermaid
+flowchart LR
+    A["Authorized Android target"] --> B["Read-only acquisition"]
+    B --> C["IOC correlation"]
+    B --> D["Firmware analysis"]
+    C --> E["Evidence review"]
+    D --> E
+    F["Isolated network logs"] --> E
+```
 
-## Responsible research
+## Layout
 
-Use only authorized devices in an isolated lab. Preserve evidence and keep credentials, raw captures, proprietary firmware and device-specific secrets out of Git. No automated remediation, root escalation or C2 contact is performed by the scanner.
+```text
+docs/
+  firmware/             Reverse engineering methodology
+  threat-intelligence/  Campaign sources and IOC provenance
+  detection/            Scanner operation and coverage
+  lab/                  Network research architecture
+scripts/                Existing ADB scanner
+tests/                  Existing offline tests
+ROADMAP.md              Planned research
+SECURITY.md             Evidence and disclosure rules
+```
 
-See [SECURITY.md](SECURITY.md).
+Keep firmware dumps, raw captures and device-specific evidence local. This branch is an organizational boundary, not a confidentiality boundary. No malware or backdoor conclusion is published without reproducible evidence.
+
