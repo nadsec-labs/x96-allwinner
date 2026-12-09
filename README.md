@@ -15,7 +15,7 @@
 
 ## État
 
-Armbian a déjà été flashé sur la box, selon le propriétaire. Le projet est en phase de qualification de l'installation existante, sans reflash. La version installée, le support de démarrage et les résultats du laboratoire ne sont pas encore synchronisés. Aucun résultat de test ni compatibilité matérielle n'est affirmé à ce stade.
+Armbian est déjà installé sur la plateforme. Le projet est en phase de qualification de l'installation existante, sans reflash. La version installée, le support de démarrage et les résultats du laboratoire ne sont pas encore synchronisés. Aucun résultat de test ni compatibilité matérielle n'est affirmé à ce stade.
 
 ## Confidentialité
 
@@ -45,3 +45,19 @@ Les sorties brutes restent locales. Les outils sont à tester sur la cible; aucu
 ## Étape active
 
 Collecter la configuration réellement installée (`/etc/armbian-release`, `uname -a`, DT actif, `/boot/armbianEnv.txt` si présent, stockage racine, pilotes et thermique). Préserver le système actuel. Aucun changement de bootloader, kernel, DTB ou firmware sans baseline et retour arrière.
+
+
+## Android firmware security — ADB IOC scanner
+
+A read-only Android triage tool for publicly documented indicators associated with Corejava/BADBOX, Android.Vo1d, BB2DOOR and BADBOX 3.0. It correlates selected filesystem, package, process, hash and network indicators without contacting malicious infrastructure.
+
+- [ADB IOC scanner](scripts/adb-ioc-scan.py)
+- [Technical documentation, detection scope and usage](docs/android-ioc-scanner.md)
+- [Offline regression tests](tests/test_adb_ioc_scan.py)
+
+```bash
+adb devices -l
+python scripts/adb-ioc-scan.py --serial DEVICE_SERIAL --out evidence/android-ioc-report.json
+```
+
+Android ADB access is required. Do not reflash the existing Armbian installation to run this scanner. A negative result does not establish firmware integrity. Reports and raw evidence remain local.
