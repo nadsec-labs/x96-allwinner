@@ -6,6 +6,18 @@ The board is sold as a T95 MAX (NN33951-MAX), with 4 GB RAM and 32 GB storage. I
 
 ![SoC](https://img.shields.io/badge/SoC-Allwinner_H6-red) ![Arch](https://img.shields.io/badge/Architecture-ARM64-blue) ![Linux](https://img.shields.io/badge/Linux-Armbian-green)
 
+## Start with the evidence
+
+| Available in this repository | Not established for this unit |
+| --- | --- |
+| [Baseline and evidence gaps](BASELINE.md) | Exact PCB revision, measured RAM/storage and active DTB |
+| [Read-only Linux inventory](scripts/collect-linux.sh) and [thermal sampler](scripts/sample-thermal.sh) | Peripheral results, sustained-load behavior and suitability for daily use |
+| [Boot and kernel notes](docs/linux/boot-kernel.md) | A validated device-specific Device Tree or U-Boot patch |
+
+### First use-case check
+
+On the existing Armbian install, record the board model reported by Linux, kernel version, boot medium, active Device Tree identification where available, and measured RAM/storage. For a dashboard workload, test HDMI at the intended resolution, network connectivity, 30 minutes of dashboard refresh and recovery after a normal reboot. Record pass/fail for each check; note any untested peripheral explicitly. Keep raw logs local and publish only a redacted summary. No reflash is required for this check.
+
 ## Hardware notes
 
 - [Board and PCB photos](docs/hardware/platform.md)
