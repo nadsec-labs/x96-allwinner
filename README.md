@@ -4,7 +4,10 @@ I started this project to see whether a cheap Android TV box could replace a Ras
 
 The board is sold as a T95 MAX (NN33951-MAX), with 4 GB RAM and 32 GB storage. I'm using the Allwinner H6 Tanix TX6 board configuration as a starting point. That does not mean the two PCBs are identical.
 
-![SoC](https://img.shields.io/badge/SoC-Allwinner_H6-red) ![Arch](https://img.shields.io/badge/Architecture-ARM64-blue) ![Linux](https://img.shields.io/badge/Linux-Armbian-green)
+## First use-case check: a daily dashboard
+
+Can this T95 MAX keep a dashboard readable and refreshing for 30 minutes, then recover after a normal reboot? The [test sheet](docs/guides/dashboard-trial.md) defines the display, network, refresh and reboot checks. It does not require reflashing. Results are not yet published.
+
 
 ## Start with the evidence
 
@@ -13,10 +16,6 @@ The board is sold as a T95 MAX (NN33951-MAX), with 4 GB RAM and 32 GB storage. I
 | [Baseline and evidence gaps](BASELINE.md) | Exact PCB revision, measured RAM/storage and active DTB |
 | [Read-only Linux inventory](scripts/collect-linux.sh) and [thermal sampler](scripts/sample-thermal.sh) | Peripheral results, sustained-load behavior and suitability for daily use |
 | [Boot and kernel notes](docs/linux/boot-kernel.md) | A validated device-specific Device Tree or U-Boot patch |
-
-### First use-case check
-
-On the existing Armbian install, record the board model reported by Linux, kernel version, boot medium, active Device Tree identification where available, and measured RAM/storage. For a dashboard workload, test HDMI at the intended resolution, network connectivity, 30 minutes of dashboard refresh and recovery after a normal reboot. Record pass/fail for each check; note any untested peripheral explicitly. Keep raw logs local and publish only a redacted summary. No reflash is required for this check.
 
 ## Hardware notes
 
